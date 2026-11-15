@@ -70,13 +70,13 @@ def cask_content(token:, version:, sha_macos:, pinned:)
         #{livecheck_block}
       end
     #{conflicts_line}
-      depends_on macos: :big_sur
+      depends_on :macos
 
       #{app_line}
       binary "\#{appdir}/#{app_name}/Contents/MacOS/Godot", target: "#{binary_target}"
 
-      postflight do
-        system_command "/usr/bin/xattr", args: ["-cr", "\#{appdir}/#{app_name}"]
+      postflight_steps do
+        run "/usr/bin/xattr", args: ["-cr", "{{appdir}}/#{app_name}"]
       end
 
       zap trash: [

@@ -11,13 +11,13 @@ cask "godot-no-uids@4.4.1" do
     skip "Pinned version, not auto-updated"
   end
 
-  depends_on macos: :big_sur
+  depends_on :macos
 
   app "Godot.app", target: "Godot-No-UID-4.4.1.app"
   binary "#{appdir}/Godot-No-UID-4.4.1.app/Contents/MacOS/Godot", target: "godot-no-uids@4.4.1"
 
-  postflight do
-    system_command "/usr/bin/xattr", args: ["-cr", "#{appdir}/Godot-No-UID-4.4.1.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-cr", "{{appdir}}/Godot-No-UID-4.4.1.app"]
   end
 
   zap trash: [

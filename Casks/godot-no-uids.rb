@@ -13,13 +13,13 @@ cask "godot-no-uids" do
   end
 
   conflicts_with cask: "godot"
-  depends_on macos: :big_sur
+  depends_on :macos
 
   app "Godot.app"
   binary "#{appdir}/Godot.app/Contents/MacOS/Godot", target: "godot"
 
-  postflight do
-    system_command "/usr/bin/xattr", args: ["-cr", "#{appdir}/Godot.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-cr", "{{appdir}}/Godot.app"]
   end
 
   zap trash: [
