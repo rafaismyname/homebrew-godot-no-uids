@@ -2,25 +2,26 @@
 
 Install the custom ["No UIDs"](https://github.com/rafaismyname/godot-no-uids) build of Godot via Homebrew, on macOS or Linux. Every version ever published on the [releases page](https://github.com/rafaismyname/godot-no-uids/releases) stays installable, pinned to its own version.
 
+Homebrew only loads third-party taps you trust. Installing by the full name, as below, trusts just that item.
+
 ## macOS (Cask)
 
 Install the latest version:
 
 ```bash
-brew tap rafaismyname/godot-no-uids
-brew install --cask godot-no-uids
+brew install --cask rafaismyname/godot-no-uids/godot-no-uids
 ```
 
 Install a specific version instead — this installs side by side with any other version, as `Godot-No-UID-<version>.app` with its own `godot-no-uids@<version>` binary:
 
 ```bash
-brew install --cask godot-no-uids@4.6.2
+brew install --cask rafaismyname/godot-no-uids/godot-no-uids@4.6.2
 ```
 
 Update to the latest:
 
 ```bash
-brew upgrade godot-no-uids
+brew upgrade rafaismyname/godot-no-uids/godot-no-uids
 ```
 
 **Gatekeeper note:** these builds aren't Apple-notarized. The cask automatically clears the quarantine flag on install, so the app opens normally — no manual `xattr` step needed.
@@ -28,14 +29,13 @@ brew upgrade godot-no-uids
 ## Linux (Formula)
 
 ```bash
-brew tap rafaismyname/godot-no-uids
-brew install godot-no-uids
+brew install rafaismyname/godot-no-uids/godot-no-uids
 ```
 
 Or a specific version:
 
 ```bash
-brew install godot-no-uids@4.6.2
+brew install rafaismyname/godot-no-uids/godot-no-uids@4.6.2
 ```
 
 ## Windows
