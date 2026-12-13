@@ -1,6 +1,6 @@
 cask "godot-no-uids" do
-  version "4.7.2"
-  sha256 "580737017ea026c735392fb8f109a54d2b07a2f0c83a0b230dced6ed5c6b437f"
+  version "4.8"
+  sha256 "b53a69d79c5687d4571390c1fccfa9bed6eb64d04c69f5cc552da32b6598693f"
 
   url "https://github.com/rafaismyname/godot-no-uids/releases/download/#{version}-stable-nouid/godot.macos.editor.zip"
   name "Godot Engine (No UID)"
