@@ -126,12 +126,18 @@ def write(path, content)
   puts "wrote #{path}"
 end
 
-write("#{ROOT}/Casks/godot-no-uids.rb",
+# Building an older release (a backfill) must not downgrade the unpinned cask
+# and formula, so those are only rewritten for the same or a newer version.
+latest_cask = "#{ROOT}/Casks/godot-no-uids.rb"
+current = File.exist?(latest_cask) && File.read(latest_cask)[/^\s*version "([^"]+)"/, 1]
+newest = !current || Gem::Version.new(VERSION) >= Gem::Version.new(current)
+
+newest && write("#{ROOT}/Casks/godot-no-uids.rb",
       cask_content(token: "godot-no-uids", version: VERSION, sha_macos: SHA_MACOS, pinned: false))
 write("#{ROOT}/Casks/godot-no-uids@#{VERSION}.rb",
       cask_content(token: "godot-no-uids@#{VERSION}", version: VERSION, sha_macos: SHA_MACOS, pinned: true))
 
-write("#{ROOT}/Formula/godot-no-uids.rb",
+newest && write("#{ROOT}/Formula/godot-no-uids.rb",
       formula_content(token: "godot-no-uids", version: VERSION, sha_linux: SHA_LINUX, linux_url: LINUX_URL, linux_asset: LINUX_ASSET, pinned: false))
 write("#{ROOT}/Formula/godot-no-uids@#{VERSION}.rb",
       formula_content(token: "godot-no-uids@#{VERSION}", version: VERSION, sha_linux: SHA_LINUX, linux_url: LINUX_URL, linux_asset: LINUX_ASSET, pinned: true))
